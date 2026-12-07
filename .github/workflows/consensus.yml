@@ -1,0 +1,22 @@
+name: Consensus TE
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * *'   # ogni giorno alle 14:00 ora italiana (15:00 con l'ora legale)
+permissions:
+  contents: write
+jobs:
+  leggi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node leggi.js
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add consensus.json
+          git commit -m "consensus $(date -u +%F)" || echo "nessuna modifica"
+          git push
