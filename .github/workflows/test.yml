@@ -1,1 +1,12 @@
-
+name: Test TE
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          for p in united-states/inflation-cpi united-states/non-farm-payrolls euro-area/inflation-cpi; do
+            code=$(curl -s -o page.html -w "%{http_code}" -A "$UA" -H "Accept-Language: en-US,en;q=0.9" "https://tradingeconomics.com/$p")
+            echo "$p -> HTTP $code, tabella calendario: $(grep -c 'id="calendar"' page.html)"
+          done
